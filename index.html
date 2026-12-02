@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>24 Apps — one real problem each</title><meta name="description" content="Simple apps that solve one real problem each: strength, sleep, money, focus, creators and more. Private, synced, installable."><link rel="stylesheet" href="kit/kit.css">
+<style>.apps{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.app{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}.app .logo{width:40px;height:40px;font-size:20px}.app:hover{border-color:var(--accent)}.pt{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}</style></head><body><div class="wrap">
+<header class="top"><div class="logo">✦</div><div><h1>24 apps, one pain each</h1><p id="sub">Open any app. Data stays on the device.</p></div></header>
+<div id="pricing"></div>
+<div class="apps" id="apps"></div>
+<footer class="foot"><p><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a></p></footer></div>
+<script src="kit/config.js"></script>
+<script>
+const A=[['01-strength-ledger','🏋️','#c2410c','Strength Ledger','Força para homens','Progressive overload: next weight, records, est. 1RM.'],
+['02-glow-ritual','✨','#db2777','Glow Ritual','Beleza para mulheres','AM/PM routine, streak and product expiry.'],
+['03-dream-jar','🌟','#7c3aed','Dream Jar','Sonhos para crianças','Kids put a dream in the jar and earn stars per step.'],
+['04-calm-house','🏡','#0d9488','Calm House','Tranquilidade para pais','Family routine, key dates and emergency card.'],
+['05-steady-mind','🫧','#0891b2','Steady Mind','Confiança para ansiosos','Box breathing and worry reframing journal.'],
+['06-close-circle','💛','#e11d48','Close Circle','Amor para solitários','Who to reach out to today, with ideas.'],
+['07-private-vault','🔐','#1e293b','Private Vault','Segurança para ricos','Encrypted inventory of assets, documents and renewals.'],
+['08-fresh-start','🌱','#16a34a','Fresh Start','Esperança para pobres','Budget + debt-free date (snowball/avalanche).'],
+['09-rank-up','🏆','#ca8a04','Rank Up','Status para ambiciosos','Wins, skill levels and a brag doc for reviews.'],
+['10-profit-pricer','💰','#15803d','Profit Pricer','Dinheiro para empreendedores','Right price, profit per sale, sales to hit the goal.'],
+['11-compound-lens','📈','#0369a1','Compound Lens','Rentabilidade para investidores','Growth vs fees vs inflation, scenarios, CAGR.'],
+['12-daily-care','❤️','#b91c1c','Daily Care','Saúde para idosos','Big-text medicines, water, appointments, mood.'],
+['13-just-one-thing','☝️','#4f46e5','Just One Thing','Simplicidade para preguiçosos','Brain dump; see only the next thing.'],
+['14-time-blocks','⏱️','#9333ea','Time Blocks','Tempo para ocupados','Timeboxed day that must fit + focus timer.'],
+['15-freedom-fund','🕊️','#0ea5e9','Freedom Fund','Liberdade para jovens','Savings goal with freedom date and runway.'],
+['16-kid-future-fund','🎓','#2563eb','Kid Future Fund','Futuro dos filhos para pais','Monthly amount to reach a goal by age X.'],
+['17-okr-pulse','🎯','#ea580c','OKR Pulse','Crescimento para empresas','Objectives, key results and weekly check-in.'],
+['18-creator-income','🎬','#f43f5e','Creator Income ★','Renda para criadores','Streams, brand deals, rate card, tool costs.'],
+['19-proof-vault','🏅','#0f766e','Proof Vault','Confiança para especialistas','Testimonials, results, credentials → proof page.'],
+['20-trip-craft','🧭','#d97706','Trip Craft','Experiência para viajantes','Day-by-day plan, packing and trip budget.'],
+['21-private-list','💎','#7e22ce','Private List','Exclusividade para compradores','Curated wishlist, drops, waitlists, target price.'],
+['22-rare-shelf','🗝️','#a16207','Rare Shelf','Raridade para colecionadores','Catalog, rarity, value, set completion, wanted.'],
+['23-training-load','⚡','#dc2626','Training Load','Resultados para atletas','Weekly load, risk ratio and best results.'],
+['24-wind-down','🌙','#4338ca','Wind Down','Descanso para cansados','Bedtime from wake time, routine, sleep log.']];
+const LOCAL=location.protocol==='file:'||/^(localhost|127\.)/.test(location.hostname);
+const SELL=!!(window.CLOUD_CONFIG&&CLOUD_CONFIG.enabled)||!LOCAL,PT=(window.CLOUD_CONFIG||{}).priceText||{};
+if(SELL){document.getElementById('sub').textContent='Simple tools that solve one real problem each. Sign in with Google, your data stays private and synced.';
+document.getElementById('pricing').innerHTML=`<div class="card" style="text-align:center"><h2>Pricing</h2><div class="grid"><div class="stat"><span>One app</span><b>${PT.app||''}</b><span>pick the one you need</span></div><div class="stat"><span>All Access</span><b>${PT.all||''}</b><span>every app, every update</span></div></div><p class="small muted">Secure checkout by Paddle · cancel anytime · 14-day refund</p></div>`}
+document.getElementById('apps').innerHTML=A.map(([f,i,c,n,pt,d])=>`<div class="card app" style="--accent:${c}"><div class="row"><div class="logo">${i}</div><b>${n}</b></div>${SELL?'':`<span class="pt">${pt}</span>`}<span class="small muted">${d}</span><div class="row" style="margin-top:auto"><a class="btn sm" href="${f}/">${SELL?'Get started':'Open'}</a>${SELL?'':`<a class="btn ghost sm" href="dist/${f}.html" download="${n}.html">Download</a>`}</div></div>`).join('');
+if(!SELL)document.querySelector('.wrap').insertAdjacentHTML('beforeend','<div class="card" style="margin-top:12px"><h2>Download all</h2><div class="row"><a class="btn" href="dist/24-apps-single-files.zip" download>24 apps (single files)</a><a class="btn ghost" href="dist/24-apps-website.zip" download>Website package (installable)</a></div><p class="small muted">Single files open by double-click and work offline. The website package is for hosting: each app can then be installed on phones and computers.</p></div>');
+</script></body></html>

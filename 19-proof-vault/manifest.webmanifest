@@ -1,0 +1,29 @@
+{
+    "name":  "Proof Vault",
+    "short_name":  "Proof Vault",
+    "description":  "Collect real testimonials, results and credentials — and turn them into a proof page.",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#0f1115",
+    "theme_color":  "#0f766e",
+    "orientation":  "portrait",
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "icon-192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "icon-512.png"
+                  },
+                  {
+                      "purpose":  "maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "icon-maskable.png"
+                  }
+              ]
+}

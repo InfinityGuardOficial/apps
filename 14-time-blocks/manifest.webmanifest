@@ -1,0 +1,29 @@
+{
+    "name":  "Time Blocks",
+    "short_name":  "Time Blocks",
+    "description":  "Give every hour a job. See if your day actually fits.",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#0f1115",
+    "theme_color":  "#9333ea",
+    "orientation":  "portrait",
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "icon-192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "icon-512.png"
+                  },
+                  {
+                      "purpose":  "maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "icon-maskable.png"
+                  }
+              ]
+}
