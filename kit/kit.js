@@ -8,7 +8,7 @@ const Kit = (() => {
   const today = () => ymd();
   const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return ymd(d); };
   const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
-  const fmtDate = s => s ? new Date(s + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+  const fmtDate = s => s ? new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
   const money = (n, c = '$') => (n < 0 ? '-' : '') + c + Math.abs(Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const num = id => { const v = parseFloat(String(($('#' + id) || {}).value || '').replace(',', '.')); return isNaN(v) ? 0 : v; };
   const val = id => String((($('#' + id) || {}).value) || '').trim();
@@ -63,7 +63,11 @@ const Kit = (() => {
     try { state = Object.assign(structuredClone(c.defaults), JSON.parse(localStorage.getItem(key)) || {}); } catch { state = structuredClone(c.defaults); }
     if (c.migrate) c.migrate(state);
     tab = c.tabs[0][0];
-    if (c.help) c.tabs = [...c.tabs, ['help', 'How to use']];
+    if (c.help) {
+      c.tabs = [...c.tabs, ['help', 'How to use']];
+      const seenKey = 'seen:' + c.id;
+      if (!localStorage.getItem(seenKey)) { tab = 'help'; localStorage.setItem(seenKey, '1'); }
+    }
     document.documentElement.style.setProperty('--accent', c.accent || '#3b6cf6');
     document.title = c.name;
     const cv = c.view; c.view = (t, s) => t === 'help' ? helpView(c) : cv(t, s);
@@ -72,12 +76,12 @@ const Kit = (() => {
       ${c.tabs.length > 1 ? `<nav class="tabs">${c.tabs.map(([t, l]) => `<button data-t="${t}" onclick="Kit.go('${t}')">${esc(l)}</button>`).join('')}</nav>` : ''}
       <main id="main"></main>
       <footer class="foot">${c.note ? `<p>${c.note}</p>` : ''}${cloudOn() ? Cloud.account() + '<p>Your data is private to your account and synced across your devices.</p><p><a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a> · <a href="../refund.html">Refunds</a></p>' : '<p>Your data stays only on this device. Nothing is sent to any server.</p>'}
-        <div class="row"><button class="btn ghost sm" onclick="Kit.backup()">Download backup</button><button class="btn ghost sm" onclick="Kit.restore()">Restore backup</button><button class="btn ghost sm" onclick="Kit.reset()">Erase data</button></div></footer></div>`;
+        <div class="row"><button class="btn ghost sm" onclick="Kit.backup()">Download backup</button><button class="btn ghost sm" onclick="Kit.restore()">Restore backup</button><button class="btn ghost sm" onclick="Kit.reset()">Erase data</button></div><p class="brandline"><a href="${(window.CLOUD_CONFIG && CLOUD_CONFIG.siteUrl) || '../'}">${esc((window.CLOUD_CONFIG && CLOUD_CONFIG.brand) || 'OneFix')}</a> · one app, one real problem fixed</p></footer></div>`;
     render();
   }
 
   function helpView(c) {
-    return `<div class="card"><h2>How to use ${esc(c.name)}</h2><ol style="padding-left:20px;display:grid;gap:8px;margin:0">${c.help.map(h => `<li>${h}</li>`).join('')}</ol></div>
+    return `<div class="card"><h2>Welcome to ${esc(c.name)} 👋</h2><p class="muted" style="margin-top:-4px">${esc(c.tagline)}</p><ol style="padding-left:20px;display:grid;gap:10px;margin:0">${c.help.map(h => `<li>${h}</li>`).join('')}</ol><br><button class="btn" onclick="Kit.go('${c.tabs[0][0]}')">Start using ${esc(c.name)} →</button></div>
     <div class="card"><h2>Install it like an app</h2><p class="small">Tap <b>Install</b> at the top (Chrome, Edge, Android). On iPhone: Safari → Share → <b>Add to Home Screen</b>. After installing, it opens full screen and works offline.</p></div>
     <div class="card"><h2>Your data</h2><p class="small">${cloudOn() ? 'Your data is saved in your private account and syncs to every device where you sign in with the same Google account. Nobody else can read it. You can still download a backup anytime.' : 'Everything is saved only on this device, in this browser. Use <b>Download backup</b> regularly, and <b>Restore backup</b> to move your data to a new phone or computer.'}</p></div>`;
   }

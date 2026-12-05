@@ -4,7 +4,7 @@ function plan(s){let ds=s.debts.map(d=>({...d})).filter(d=>d.bal>0);if(!ds.lengt
  while(ds.some(d=>d.bal>0.005)&&m<600){m++;ds.forEach(d=>{if(d.bal>0){const i=d.bal*d.apr/1200;d.bal+=i;int+=i}});let budget=pay;ds.forEach(d=>{if(d.bal>0){const p=Math.min(d.min,d.bal);d.bal-=p;budget-=p}});
  ds.filter(d=>d.bal>0).sort((a,b)=>s.method==='snowball'?a.bal-b.bal:b.apr-a.apr).forEach(d=>{const p=Math.min(budget,d.bal);d.bal-=p;budget-=p});ds.forEach(d=>{if(d.bal<=0.005&&!order.find(o=>o.name===d.name))order.push({name:d.name,m})})}
  return{months:m,interest:int,order,stuck:m>=600}}
-function monthName(n){const d=new Date();d.setMonth(d.getMonth()+n);return d.toLocaleDateString(undefined,{month:'short',year:'numeric'})}
+function monthName(n){const d=new Date();d.setMonth(d.getMonth()+n);return d.toLocaleDateString('en-US',{month:'short',year:'numeric'})}
 function addDebt(){const n=Kit.val('dn');if(!n)return;Kit.update(s=>s.debts.push({id:Kit.uid(),name:n,bal:Kit.num('db'),apr:Kit.num('da'),min:Kit.num('dm')}),'Debt added')}
 function addLine(k){const n=Kit.val(k+'n');if(!n)return;Kit.update(s=>s[k].push({id:Kit.uid(),name:n,amt:Kit.num(k+'a')}))}
 function addSpend(){const a=Kit.num('xa');if(!a)return;Kit.update(s=>s.spend.unshift({id:Kit.uid(),date:Kit.today(),amt:a,cat:Kit.val('xc'),note:Kit.val('xn')}),'Logged')}
